@@ -4,6 +4,7 @@ import { useAccount } from 'wagmi';
 import Footer from 'src/components/Footer';
 import TransactionWrapper from 'src/components/TransactionWrapper';
 import WalletWrapper from 'src/components/WalletWrapper';
+import BorrowPanel from '../components/BorrowPanel';
 import LoginButton from '../components/LoginButton';
 import SignupButton from '../components/SignupButton';
 
@@ -29,7 +30,7 @@ export default function Page() {
         </header>
 
         <section className="flex flex-1 items-start py-8 sm:items-center sm:py-12 lg:py-16">
-          <div className="grid w-full min-w-0 gap-8 lg:grid-cols-[1.2fr_0.8fr] lg:items-center lg:gap-10">
+          <div className="grid w-full min-w-0 gap-8 lg:grid-cols-[1.2fr_0.8fr] lg:items-start lg:gap-10">
             <div className="min-w-0">
               <div className="mb-5 inline-flex rounded-full border border-blue-400/20 bg-blue-400/10 px-3 py-1 text-xs text-blue-200 sm:mb-6 sm:text-sm">
                 Built for Base
@@ -58,9 +59,9 @@ export default function Page() {
                   </p>
                 </div>
                 <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-4">
-                  <p className="text-sm font-medium">Transact</p>
+                  <p className="text-sm font-medium">Protected</p>
                   <p className="mt-1 text-xs leading-5 text-slate-400">
-                    Send an onchain transaction on Base Sepolia.
+                    Wallet actions stay disabled until their destination is verified.
                   </p>
                 </div>
                 <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-4">
@@ -70,33 +71,34 @@ export default function Page() {
                   </p>
                 </div>
               </div>
+
+              <div className="mt-8 lg:hidden">
+                <BorrowPanel />
+              </div>
             </div>
 
-            <div className="min-w-0 rounded-3xl border border-white/10 bg-white/[0.05] p-3 shadow-2xl shadow-blue-950/30 sm:p-5 lg:p-6">
-              <div className="min-w-0 rounded-2xl bg-slate-900 p-4 sm:p-6">
-                <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                  <div className="min-w-0">
-                    <p className="text-[10px] uppercase tracking-[0.18em] text-slate-400 sm:text-xs sm:tracking-[0.2em]">
-                      Onchain action
-                    </p>
-                    <p className="mt-2 text-lg font-semibold sm:text-xl">Mint on Base</p>
-                  </div>
-                  <div className="self-start rounded-full bg-blue-500/15 px-3 py-1 text-xs text-blue-200">
-                    Base Sepolia
-                  </div>
-                </div>
-                <p className="mt-4 text-sm leading-6 text-slate-400 sm:mt-5">
-                  Connect a wallet to activate the transaction controls.
-                  Transactions are handled through OnchainKit.
-                </p>
-                <div className="mt-5 min-w-0 sm:mt-6">
-                  {address ? (
-                    <TransactionWrapper address={address} />
-                  ) : (
-                    <div className="rounded-xl border border-dashed border-white/15 p-4 text-center text-sm text-slate-400 sm:p-5">
-                      Connect your wallet to transact.
+            <div className="min-w-0 space-y-5">
+              <BorrowPanel />
+              <div className="rounded-3xl border border-white/10 bg-white/[0.05] p-3 shadow-2xl shadow-blue-950/30 sm:p-5 lg:p-6">
+                <div className="min-w-0 rounded-2xl bg-slate-900 p-4 sm:p-6">
+                  <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                    <div className="min-w-0">
+                      <p className="text-[10px] uppercase tracking-[0.18em] text-slate-400 sm:text-xs sm:tracking-[0.2em]">
+                        Onchain action
+                      </p>
+                      <p className="mt-2 text-lg font-semibold sm:text-xl">Mint on Base</p>
                     </div>
-                  )}
+                    <div className="self-start rounded-full bg-amber-500/15 px-3 py-1 text-xs text-amber-200">
+                      Temporarily disabled
+                    </div>
+                  </div>
+                  <p className="mt-4 text-sm leading-6 text-slate-400 sm:mt-5">
+                    The previous mint destination has not been independently verified.
+                    The app will not request a wallet transaction for it.
+                  </p>
+                  <div className="mt-5 min-w-0 sm:mt-6">
+                    <TransactionWrapper />
+                  </div>
                 </div>
               </div>
             </div>

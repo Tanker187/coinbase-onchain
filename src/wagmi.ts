@@ -7,6 +7,7 @@ import {
   rainbowWallet,
 } from '@rainbow-me/rainbowkit/wallets';
 import { useMemo } from 'react';
+import { coinbaseWallet as wagmiCoinbaseWallet } from 'wagmi/connectors';
 import { createConfig, http } from 'wagmi';
 import { base, baseSepolia } from 'wagmi/chains';
 import { NEXT_PUBLIC_WC_PROJECT_ID } from './config';
@@ -18,7 +19,7 @@ export function useWagmiConfig() {
     if (!projectId) {
       return createConfig({
         chains: [base, baseSepolia],
-        connectors: [coinbaseWallet({ appName: 'Coinbase Onchain' })],
+        connectors: [wagmiCoinbaseWallet({ appName: 'Coinbase Onchain' })],
         ssr: true,
         transports: {
           [base.id]: http(),

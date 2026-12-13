@@ -1,10 +1,12 @@
 import type { Metadata } from 'next';
-import { NEXT_PUBLIC_URL } from '../config';
-
 import './global.css';
 import '@coinbase/onchainkit/styles.css';
 import '@rainbow-me/rainbowkit/styles.css';
+<<<<<<dependabot/npm_and_yarn/npm_and_yarn-f49af57f37
 import ClientOnchainProviders from '../components/ClientOnchainProviders';
+=======
+import OnchainProviders from '../components/OnchainProviders';
+>>>>>>main
 
 export const viewport = {
   width: 'device-width',
@@ -12,12 +14,11 @@ export const viewport = {
 };
 
 export const metadata: Metadata = {
-  title: 'Onchain App Template',
-  description: 'Built with OnchainKit',
+  title: 'Coinbase Onchain',
+  description: 'Connect your wallet and interact with Base onchain.',
   openGraph: {
-    title: 'Onchain App Template',
-    description: 'Built with OnchainKit',
-    images: [`${NEXT_PUBLIC_URL}/vibes/vibes-19.png`],
+    title: 'Coinbase Onchain',
+    description: 'Connect your wallet and interact with Base onchain.',
   },
 };
 
