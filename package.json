@@ -24,7 +24,7 @@
     "@supabase/supabase-js": "^2.45.4",
     "@tanstack/react-query": "^5.51.23",
     "next": "15.5.29",
-    "permissionless": "^0.1.26",
+    "permissionless": "^0.5.2",
     "react": "^18",
     "react-dom": "^18",
     "siwe": "^2.3.2",
