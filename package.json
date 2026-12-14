@@ -30,7 +30,7 @@
     "siwe": "^2.3.2",
     "viem": "^2.27.2",
     "wagmi": "^2.19.5",
-    "x402-fetch": "^0.6.6"
+    "x402-fetch": "^1.2.0"
   },
   "devDependencies": {
     "@biomejs/biome": "^1.8.0",
