@@ -45,13 +45,13 @@ export default function BorrowPanel() {
     setMessage('');
     if (!productId || !collateralAmount || !loanAmount) return;
     try {
-      const result = await createPosition.createBorrowPosition({
+      const result = await createPosition.createBorrowPositionAsync({
         borrowProductId: productId,
         collateralAmount,
         loanAmount,
         useCdpPaymaster: true,
       });
-      setMessage(result?.userOpHash ? `Confirmed: ${result.userOpHash}` : 'Borrow position confirmed.');
+      setMessage(result?.userOperationHash ? `Confirmed: ${result.userOperationHash}` : 'Borrow position confirmed.');
       positions.refetch();
     } catch (error) {
       setMessage(error instanceof Error ? error.message : 'Borrow request failed.');
@@ -61,11 +61,11 @@ export default function BorrowPanel() {
   const handleClose = async (id: string) => {
     setMessage('');
     try {
-      const result = await closePosition.closeBorrowPosition({
+      const result = await closePosition.closeBorrowPositionAsync({
         borrowProductId: id,
         useCdpPaymaster: true,
       });
-      setMessage(result?.userOpHash ? `Closed: ${result.userOpHash}` : 'Position closed.');
+      setMessage(result?.userOperationHash ? `Closed: ${result.userOperationHash}` : 'Position closed.');
       positions.refetch();
     } catch (error) {
       setMessage(error instanceof Error ? error.message : 'Close request failed.');

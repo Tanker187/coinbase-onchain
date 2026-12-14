@@ -50,9 +50,11 @@ describe('SignupButton', () => {
       }),
     });
   });
+
   it('should render', () => {
     renderWithProviders(<SignupButton />);
-    const wallet = screen.getByTestId('ockConnectWallet_Container');
-    expect(wallet).toBeInTheDocument();
+    const signupLink = screen.getByRole('link', { name: /sign up/i });
+    expect(signupLink).toBeInTheDocument();
+    expect(signupLink).toHaveAttribute('href', '/login?mode=signup');
   });
 });

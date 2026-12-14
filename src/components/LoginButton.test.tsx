@@ -53,7 +53,8 @@ describe('LoginButton', () => {
 
   it('should render', () => {
     renderWithProviders(<LoginButton />);
-    const walletWrapper = screen.getByTestId('ockConnectWallet_Container');
-    expect(walletWrapper).toBeInTheDocument();
+    const loginLink = screen.getByRole('link', { name: /log in/i });
+    expect(loginLink).toBeInTheDocument();
+    expect(loginLink).toHaveAttribute('href', '/login?mode=login');
   });
 });
